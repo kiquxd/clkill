@@ -1,5 +1,4 @@
-run:
-	gcc src/main.c -o shell && ./shell
+.PHONY: run test
 
 test:
 	mkdir -p build && \
@@ -8,4 +7,8 @@ test:
 	cmake --build . && \
 	ctest --output-on-failure
 
-PHONY: run test
+run:
+	gcc src/main.c -o shell && ./shell
+
+clean:
+	rm -rf build shell
